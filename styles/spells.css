@@ -1,0 +1,392 @@
+/* Import a magical font */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Pinyon+Script&display=swap');
+
+body {
+  margin: 0;
+  font-family: 'Cinzel', serif;
+  overflow-x: hidden;
+}
+
+/* --- Page Background (Image ID 1) --- */
+.magic-container {
+  background: url('../public/images/spellsbg2.png') no-repeat center center fixed;
+  background-size: cover; 
+  min-height: 100vh;
+  background-color: #002545;
+padding-top: 20px;
+}
+
+/* --- Main Title --- */
+.main-title {
+  color: #f0e6d2;
+  font-size: 3rem;
+  letter-spacing: 2px;
+
+}
+
+.glow-text {
+  text-shadow: 0 0 10px #4da6ff, 0 0 20px #4da6ff;
+}
+
+/* --- Card Component (Image ID 2) --- */
+.spell-card {
+  position: relative;
+  height: 500px;
+  /* Use the generated Parchment texture here */
+  background: url('../public/images/parchment-removebg-preview.png') no-repeat center center;
+  background-size: contain;
+  border-radius: 8px;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  cursor: pointer;
+  
+  /* box-shadow: 0 10px 20px rgba(0,0,0,0.5); */
+}
+
+.spell-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 15px 30px rgba(77, 166, 255, 0.3); /* Blue magical glow on hover */
+}
+
+.card-content {
+  text-align: center;
+  z-index: 2;
+}
+
+/* Typography */
+.spell-title {
+  color: #1a2b4c;
+  font-size: 2.5rem;
+  margin: 0;
+  text-shadow: 1px 1px 0px #fff;
+}
+
+.spell-script {
+  font-family: 'Pinyon Script', cursive;
+  color: #3d2b1f;
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+  opacity: 0.8;
+}
+
+/* Badges */
+.badges-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 1rem;
+  align-self: flex-end;
+}
+
+.badge-item {
+  background: #3d2b1f;
+  color: #d4af37; /* Gold text */
+  padding: 5px 10px;
+  border-radius: 50px;
+  font-size: 0.7rem;
+  border: 2px solid #d4af37;
+}
+
+/* Description */
+.spell-info {
+  margin-top: auto;
+  width: 100%;
+}
+
+.info-label {
+  color: #1a2b4c;
+  font-weight: bold;
+  font-size: 1.2rem;
+  margin-bottom: 5px;
+  border-bottom: 2px solid #d4af37;
+  display: inline-block;
+}
+
+.info-text {
+  color: #3d2b1f;
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* Decorative Corners */
+.corner {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border: 2px solid #d4af37;
+}
+.tl { top: 10px; left: 10px; border-right: 0; border-bottom: 0; }
+.tr { top: 10px; right: 10px; border-left: 0; border-bottom: 0; }
+.bl { bottom: 10px; left: 10px; border-right: 0; border-top: 0; }
+.br { bottom: 10px; right: 10px; border-left: 0; border-top: 0; }
+
+/* Wand Decoration */
+.wand-deco {
+  margin-top: 10px;
+  color: linear-gradient(90deg, #3d2b1f, #d4af37);
+  transform: rotate(-15deg);
+  box-shadow: 0 0 5px #d4af37;
+  font-size: 25px;
+}
+
+
+/* ///////// */
+
+/* spells-book.css */
+
+.spellbook-wrapper {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top, #3b1d0f, #120905);
+  padding: 40px 20px;
+  overflow: hidden;
+}
+
+/* .spellbook-wrapper {
+  min-height: 100vh;
+  background-image: url("../public/images/bg1.png");
+  background-size: cover;
+  padding: 40px 20px;
+  overflow: hidden;
+} */
+
+/* COVER */
+
+.book-cover {
+  width: 500px;
+  max-width: 95%;
+  height: 650px;
+  margin: auto;
+  border-radius: 20px;
+  /* background:
+    linear-gradient(145deg, #4a0f0f, #240505); */
+  border: 2px solid #c9a44c;
+  box-shadow:
+    0 0 40px rgba(0,0,0,0.7),
+    inset 0 0 20px rgba(255,215,0,0.2);
+    background-image: url("../public/images/bookofspells.jpg");
+  background-size: contain;
+  background-repeat: no-repeat;
+    display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+
+.open-book-btn {
+  padding-bottom: 15px;
+  padding-top: 15px;
+  padding-left: 400px;
+  border: none;
+  border-radius: 12px;
+  color: #dad97e;
+  font-weight: bold;
+  font-size: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.open-book-btn:hover {
+  transform: scale(1.05);
+}
+
+/* BOOK */
+
+.spellbook {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  max-width: 1200px;
+  margin: auto;
+  perspective: 2000px;
+}
+
+/* PAGES */
+
+.page {
+  width: 500px;
+  min-height: 600px;
+  /* background:
+    linear-gradient(
+      to bottom,
+      #f5e6c8,
+      #e6d2aa
+    ); */
+    background-image: url("../public/images/parchment-removebg-preview.png");
+  padding: 40px;
+  position: relative;
+
+  box-shadow:
+    inset 0 0 40px rgba(0,0,0,0.2),
+    0 10px 30px rgba(0,0,0,0.5);
+
+  /* background-image:
+    radial-gradient(
+      rgba(0,0,0,0.05) 1px,
+      transparent 1px
+    ); */
+   /* background-image: url('../public/images/parchment-removebg-preview.png') no-repeat center center; */
+
+  background-size: contain;
+}
+
+.left-page {
+  border-radius: 15px 0 0 15px;
+}
+
+.right-page {
+  border-radius: 0 15px 15px 0;
+}
+
+.book-binding {
+  width: 40px;
+  background:
+    linear-gradient(
+      to right,
+      #2a1408,
+      #4d2a12,
+      #2a1408
+    );
+
+  box-shadow:
+    inset 0 0 10px rgba(0,0,0,0.6);
+}
+
+/* SPELL CONTENT */
+
+.spell-content {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.spell-header {
+  text-align: center;
+}
+
+.spell-title {
+  font-size: 2.5rem;
+  color: #4b1d00;
+  margin-bottom: 15px;
+  font-family: serif;
+}
+
+.spell-divider {
+  width: 120px;
+  height: 2px;
+  background: #6b3d1f;
+  margin: 15px auto;
+}
+
+.spell-script {
+  font-style: italic;
+  opacity: 0.7;
+  margin-bottom: 40px;
+}
+
+.spell-body {
+  flex: 1;
+}
+
+.info-label {
+  color: #4a1b00;
+  margin-bottom: 15px;
+  font-size: 1.3rem;
+}
+
+.info-text {
+  line-height: 1.9;
+  font-size: 1.05rem;
+  color: #2b1400;
+}
+
+.spell-footer {
+  text-align: center;
+  margin-top: 40px;
+}
+
+.wand-icon {
+  font-size: 2rem;
+  color: #7a3d00;
+}
+
+/* EMPTY PAGE */
+
+.empty-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  color: rgba(0,0,0,0.4);
+  font-style: italic;
+}
+
+/* CONTROLS */
+
+.book-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+  margin-top: 40px;
+}
+
+.nav-btn {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: none;
+  background: #d8b36a;
+  color: #2b1400;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.nav-btn:hover:not(:disabled) {
+  transform: scale(1.1);
+}
+
+.nav-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.page-indicator {
+  color: #f8e7b5;
+  font-size: 1.1rem;
+  letter-spacing: 1px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 992px) {
+  .spellbook {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .book-binding {
+    width: 100%;
+    height: 20px;
+  }
+
+  .page {
+    width: 100%;
+    max-width: 700px;
+    min-height: auto;
+  }
+
+  .left-page {
+    border-radius: 15px 15px 0 0;
+  }
+
+  .right-page {
+    border-radius: 0 0 15px 15px;
+  }
+}

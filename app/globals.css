@@ -24,3 +24,26 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+
+.mainFont {
+  font-weight: 400;
+  font-style: normal;
+  font-family: var(--font-lovers-quarrel), cursive;
+  font-size: 35px;
+}
+
+
+
+.title{
+    font-family: var(--font-lovers-quarrel), cursive;
+    font-weight: 900;
+    font-style: Bold;
+    color: #ffff !important;
+    
+}
+
+.gtext{
+  color: #F7AE4D;
+}
+

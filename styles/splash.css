@@ -1,0 +1,66 @@
+ .splash-overlay {
+          position: fixed;
+          inset: 0;
+          z-index: 9999;
+          overflow: hidden;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          background-color: #D7C09E;
+        }
+
+        .bg-image {
+          object-fit: cover;
+
+        }
+
+        .overlay {
+          position: absolute;
+          inset: 0;
+          background: rgba(0, 0, 0, 0.45);
+        }
+
+        .content {
+          position: relative;
+          z-index: 2;
+          text-align: center;
+          padding: 20px;
+        }
+
+.fade-text {
+  font-family: var(--font-lovers-quarrel), cursive;
+  color: #000000;
+  font-weight: 900;
+  letter-spacing: 2px;
+  overflow: hidden;
+  white-space: nowrap;
+  width: 0;
+  animation:
+    typing 5s steps(45, end) forwards,
+    blink 0.8s infinite;
+}
+
+/* Typing effect */
+@keyframes typing {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+/* Cursor blinking */
+@keyframes blink {
+  50% {
+    border-color: transparent;
+  }
+}
+
+
+        @media (max-width: 768px) {
+          .fade-text {
+            font-size: 1.3rem;
+            line-height: 1.6;
+          }
+        }

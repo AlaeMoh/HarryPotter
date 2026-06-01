@@ -1,0 +1,272 @@
+.gryffindor{
+    min-height: 100dvh;
+  overflow: hidden;
+  height: 100%;
+    position: relative;
+    background-color: #740001;
+}
+
+.gryffindor-croom{
+    background-image: url('../public/images/cromm3.jpg');
+      position: relative;
+  min-height: 100dvh;
+  background-position: center;
+
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+.gryffindor::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.3);
+  z-index: 1;
+}
+
+.gryffindor-content {
+   position: relative;
+  z-index: 2;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 1rem;
+  text-align: center;
+    font-family: var(--font-lovers-quarrel), cursive;
+  /* padding: 3rem 0; */
+}
+
+
+.lovers-quarrel-regular {
+  font-family: var(--font-lovers-quarrel), cursive;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.gryfRed { color: #740001; }
+.gryfGold { color: #D3A625; }
+
+
+.houseTitle {
+  font-weight: 900;
+  color: #D3A625;
+  text-shadow: 3px 3px 8px rgba(0,0,0,0.7);
+  margin-bottom: 1.5rem;
+  position: relative;
+  display: inline-block;
+    font-size: clamp(1.8rem, 4vw, 4rem);
+
+  
+}
+
+.houseTitle::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, #D3A625, transparent);
+}
+
+.introText {
+  font-size: 35px;
+  line-height: 1.8;
+  color: #f1f1f1 ;
+  margin-bottom: 2rem;
+}
+
+.infoCard {
+ 
+  border-radius: 12px;
+  padding: 1.5rem;
+  height: 100%;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+  font-size: 25px;
+  color: #f1f1f1 ;
+}
+
+.infoCard::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  /* background: linear-gradient(90deg, #740001, #D3A625, #740001); */
+}
+
+.infoCard:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(211, 166, 37, 0.25);
+  border-color: #e8b935;
+}
+
+.character-card {
+  background-image: url("../public/images/cardbg.png");
+  border: 2px solid #D3A625;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6), 0 0 20px rgba(211, 166, 37, 0.2);
+  transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  min-height: auto;
+  margin: auto;
+  background-size: contain;
+}
+
+.character-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7), 0 0 40px rgba(211, 166, 37, 0.4);
+  border-color: #e8b935;
+}
+
+.house-title{
+font-size: 40px;
+color:#946b2d !important;
+}
+
+.card-image{
+  height: 350px;
+  background-color: #000000;
+  width: 250px;
+  margin-left: 45px;
+}
+
+.charc-name{
+    font-size: clamp(1.8rem, 4vw, 3rem);
+
+}
+
+
+
+.alternateName {
+  font-style: italic;
+  color: #5a4a3a;
+  text-align: center;
+  margin: 0 0 1.25rem 0;
+  font-size: clamp(.9rem, 2vw, 1.1rem) !important;
+
+}
+
+.name{
+font-size: 25px;
+}
+
+
+.label {
+  font-weight: 600;
+  color: #5a4a3a;
+    font-size: clamp(.95rem, 2vw, 1.2rem);
+  display: block;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+
+.canvas {
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+}
+
+
+.character-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+  filter: contrast(1.1) brightness(0.95);
+}
+
+.character-card:hover .character-image {
+  transform: scale(1.08);
+  filter: contrast(1.2) brightness(1);
+}
+
+
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .character-card {
+    max-width: 100%;
+    background-size: cover;
+  }
+
+  .row {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+
+    .infoCard {
+    padding: 1.3rem;
+  }
+
+  .card-image {
+    height: 260px;
+  }
+
+}
+
+
+.gryffindor-characters-section {
+  padding: 4rem 0;
+  border-top: 3px solid #D3A625;
+  border-bottom: 3px solid #D3A625;
+  z-index: 2;
+  position: relative;
+  padding: 20px;
+   min-height: 100vh;
+  color: #f8f8f8;
+    font-family: var(--font-lovers-quarrel), cursive;
+  padding: 3rem 0;
+}
+
+/* Section Title */
+.section-title {
+  font-weight: 900;
+  font-size: 2.2rem;
+  text-align: center;
+  margin-bottom: 3rem;
+  letter-spacing: 2px;
+  position: relative;
+  display: inline-block;
+  width: 100%;
+}
+
+.section-title::after {
+  content: '';
+  display: block;
+  width: 180px;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #D3A625, transparent);
+  margin: 1rem auto 0;
+}
+
+/* Gryffindor Text Colors */
+.gryffindor-text {
+  color: #D3A625 !important;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6);
+}
+
+.gryffindor-accent {
+  color: #D3A625;
+  font-weight: 600;
+}
+
+.gryffindor-gold {
+  color: #D3A625;
+}
+
+.btn-gryf{
+  background-color: #740001;
+  color: #fff;
+  font-size: 20px;
+}

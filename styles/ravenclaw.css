@@ -1,0 +1,286 @@
+.firstc{  color: #5d5d5d;}
+.sndc{  color: #222f5b;}
+.thrdc{  color: #5d5d5d;}
+.forthc{  color: #946b2d;}
+.fifthc{  color: #0000;}
+
+
+.ravenclaw{
+  position: relative;
+  min-height: 100dvh;
+  overflow: hidden;
+    position: relative;
+    background-color: #222f5b;
+}
+
+.ravenclaw-croom{
+    background-image: url('../public/images/ravenclawcroom.jpg');
+      position: relative;
+     min-height: 100dvh;
+ 
+    background-size: cover;
+     background-position: center;
+    background-repeat: no-repeat;
+}
+.ravenclaw::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  /* height: 100%; */
+  background: rgba(0, 0, 0, 0.3);
+  z-index: 1;
+}
+
+.ravenclaw-content {
+position: relative;
+  z-index: 2;
+
+  min-height: 100dvh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 4rem 1rem;
+
+  text-align: center;
+  color: #f8f8f8;
+    font-family: var(--font-lovers-quarrel), cursive;
+  /* padding: 3rem 0; */
+}
+
+.lovers-quarrel-regular {
+  font-family: var(--font-lovers-quarrel), cursive;
+  font-weight: 400;
+  font-style: normal;
+}
+
+
+.ravenclawContainer {
+  min-height: 100vh;
+  color: #f8f8f8;
+  font-family: var(--font-lovers-quarrel), cursive;
+  padding: 3rem 0;
+}
+
+.houseTitle {
+  font-weight: 900;
+  color: #5d5d5d;
+  text-shadow: 3px 3px 8px rgba(0,0,0,0.7);
+  letter-spacing: 2px;
+  margin-bottom: 1.5rem;
+  position: relative;
+  display: inline-block;
+  font-size: clamp(1.8rem, 4vw, 4rem);
+
+  
+}
+
+.houseTitle::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, #5d5d5d, transparent);
+}
+
+.introText {
+    font-size: clamp(1rem, 2vw, 1.8rem);
+  line-height: 1.8;
+  color: #e8d8c8;
+  margin-bottom: 2rem;
+}
+
+.infoCard {
+  border-radius: 12px;
+  padding: 1.5rem;
+  height: 100%;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+  font-size: 25px;
+}
+
+.infoCard::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  /* background: linear-gradient(90deg, #5d5d5d, #5d5d5d, #5d5d5d); */
+}
+
+.infoCard:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(104, 103, 99, 0.25);
+  border-color: #5d5d5d;
+}
+
+.card-image {
+  height: 350px;
+  background-color: #000000;
+  width: 250px;
+  margin-left: 45px;;
+}
+.house-title{
+font-size: 40px;
+color:#946b2d
+}
+
+
+.charc-name{
+      font-size: clamp(1.8rem, 4vw, 3rem);
+
+}
+
+
+
+.alternateName {
+  font-style: italic;
+  color: #5a4a3a;
+  text-align: center;
+  margin: 0 0 1.25rem 0;
+  font-size: clamp(.9rem, 2vw, 1.1rem) !important;
+}
+
+.name{
+font-size: 25px;
+}
+
+
+.label {
+  font-weight: 600;
+  color: #5a4a3a;
+  font-size: 20px;
+  display: block;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+
+.canvas {
+  width: 100%;
+  height: 100vh;
+  z-index: 3;
+}
+
+
+
+.character-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+  filter: contrast(1.1) brightness(0.95);
+}
+
+.character-card:hover .character-image {
+  transform: scale(1.08);
+  filter: contrast(1.2) brightness(1);
+}
+
+
+
+
+.characterCard:hover .characterImage {
+  transform: scale(1.05);
+  filter: sepia(10%) contrast(1.2);
+}
+
+
+.ravenclaw-characters-section {
+  padding: 4rem 0;
+  border-top: 3px solid #5d5d5d;
+  border-bottom: 3px solid #5d5d5d;
+  z-index: 2;
+  position: relative;
+  padding: 20px;
+ min-height: 100vh;
+  color: #f8f8f8;
+    font-family: var(--font-lovers-quarrel), cursive;
+      padding: 3rem 0;
+
+
+}
+
+/* Section Title */
+.section-title {
+  font-weight: 900;
+  font-size: 2.2rem;
+  text-align: center;
+  margin-bottom: 3rem;
+  letter-spacing: 2px;
+  position: relative;
+  display: inline-block;
+  width: 100%;
+}
+
+.section-title::after {
+  content: '';
+  display: block;
+  width: 180px;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #5d5d5d, transparent);
+  margin: 1rem auto 0;
+}
+
+/* Character Card */
+.character-card {
+  background-image: url("../public/images/ravenclawcard.png");
+  border: 2px solid #5d5d5d;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6), 0 0 20px rgba(211, 166, 37, 0.2);
+  transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  background-size: contain;
+  width: 100%;
+  max-width: 600px;
+  min-height: auto;
+  margin: auto;
+
+}
+
+.character-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7), 0 0 40px rgba(211, 166, 37, 0.4);
+  border-color: #5d5d5d;
+}
+
+.btn-gryf{
+  background-color: #5d5d5d;
+  color: #fff;
+  font-size: 20px;
+}
+
+@media (max-width: 768px) {
+  .character-card {
+    max-width: 100%;
+    background-size: cover;
+  }
+
+  .row {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+
+    .infoCard {
+    padding: 1.3rem;
+  }
+
+  .card-image {
+    height: 260px;
+  }
+
+}
+
+.canvas {
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+}

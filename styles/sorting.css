@@ -1,0 +1,136 @@
+.sorting-wrapper {
+  font-family: 'Cinzel', 'Georgia', serif;
+  /* background: linear-gradient(135deg, #180f05 0%, #b57122 100%); */
+  min-height: 400px;
+  padding: 3rem 1.5rem;
+  border-radius: 20px;
+  text-align: center;
+  color: #fff;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+  max-width: 600px;
+  margin: 2rem auto;
+}
+
+.sorting-title {
+  font-size: 2.5rem;
+  margin-bottom: 2rem;
+  color: #D3A625;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.sort-btn {
+  padding: 1rem 2.5rem;
+  font-size:30px;
+  /* font-family: inherit; */
+  /* border: 2px solid #D3A625; */
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 600;
+  background-color: #b57122;
+  color: white;
+}
+
+
+.sort-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 15px rgba(211, 166, 37, 0.5);
+}
+
+.hat-container {
+  margin: 1.5rem auto;
+  width: 250px;
+  height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sorting-hat {
+  max-width: 100%;
+  max-height: 100%;
+  filter: drop-shadow(0 0 20px rgba(211, 166, 37, 0.6));
+}
+
+.anim-wiggle {
+  animation: hatWiggle 2s ease-in-out infinite;
+}
+
+@keyframes hatWiggle {
+  0%, 100% { transform: rotate(-4deg) scale(1); }
+  50% { transform: rotate(4deg) scale(1.02); }
+}
+
+.thinking-text {
+  font-size: 1.4rem;
+  margin: 1.5rem 0;
+  min-height: 40px;
+  color: #D3A625;
+  animation: fadePulse 2s ease-in-out infinite;
+  font-family: var(--font-lovers-quarrel), cursive;
+  font-size: 40px;
+}
+
+@keyframes fadePulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+.dots-anim::after {
+  content: '';
+  animation: dots 1.5s steps(4, end) infinite;
+}
+
+@keyframes dots {
+  0%, 20% { content: ''; }
+  40% { content: '.'; }
+  60% { content: '..'; }
+  80%, 100% { content: '...'; }
+}
+
+.result-card {
+  padding: 2rem;
+  /* border-radius: 15px; */
+  margin-top: 1rem;
+  /* animation: cardReveal 0.8s cubic-bezier(0.34, 1.56, 0.64, 1); */
+  font-family: var(--font-lovers-quarrel), cursive;
+
+}
+
+@keyframes cardReveal {
+  0% { opacity: 0; transform: scale(0.8) translateY(20px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+
+
+
+.house-msg {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+.house-traits {
+  font-size: 0.95rem;
+  opacity: 0.85;
+  font-style: italic;
+}
+
+/* House Themes */
+.gryffindor {
+  color: linear-gradient(135deg, #740001, #D3A625);
+  /* border: 3px solid #D3A625; */
+}
+.slytherin {
+  color: linear-gradient(135deg, #1A472A, #AAAAAA);
+  /* border: 3px solid #AAAAAA; */
+}
+.ravenclaw {
+  color: linear-gradient(135deg, #0E1A40, #946B2D);
+  /* border: 3px solid #946B2D; */
+}
+.hufflepuff {
+  color: linear-gradient(135deg, #ECB939, #372E29);
+  /* border: 3px solid #372E29; */
+}
