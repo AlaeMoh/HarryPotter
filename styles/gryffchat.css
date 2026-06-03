@@ -1,0 +1,279 @@
+.gryffindor-room {
+  min-height: 100vh;
+  background:
+    linear-gradient(
+      rgba(30, 0, 0, 0.85),
+      rgba(10, 0, 0, 0.9)
+    ),
+    url("/images/common-room.jpg");
+
+  background-size: cover;
+  background-position: center;
+
+  color: white;
+}
+
+.gryff-header {
+    background:
+
+    linear-gradient(
+      rgba(116, 0, 1, 0.85),
+      rgba(10, 0, 0, 0.9)
+    );
+    /* url("/images/common-room.jpg"); */
+
+  /* background: rgba(116, 0, 1, 0.95); */
+ padding-top: 150px;
+
+  border-bottom: 4px solid #d3a625;
+
+  display: flex;
+  align-items: center;
+  gap: 20px;
+
+  padding: 20px 40px;
+
+  backdrop-filter: blur(10px);
+  /* justify-content: space-between; */
+  /* flex-direction: row;  */
+  /* max-width: 1200px;
+  margin: 0 auto; */
+}
+
+.crest {
+  font-size: 4rem;
+}
+
+.gryff-header h1 {
+  /* height: 150px; */
+  color: #d3a625;
+  padding-top: 20px;
+}
+
+.gryff-header p {
+  margin: 0;
+  opacity: 0.8;
+}
+
+.gryff-layout {
+  display: grid;
+height: 70vh;
+  grid-template-columns: 1fr 280px;
+
+  /* height: calc(100vh - 110px); */
+}
+
+.chat-section {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  font-size: 20px;
+  height: 100%;
+}
+
+.portrait-message {
+  background: rgba(211, 166, 37, 0.15);
+
+  border: 1px solid #d3a625;
+
+  padding: 12px;
+  margin-bottom: 15px;
+
+  border-radius: 12px;
+}
+
+.messages-container {
+  flex: 1;
+
+  overflow-y: auto;
+
+  padding-right: 10px;
+}
+
+.message-card {
+  max-width: 75%;
+
+  margin-bottom: 16px;
+
+  padding: 15px;
+
+  border-radius: 16px;
+}
+
+.other-message {
+  background: rgba(255,255,255,0.08);
+
+  border-left: 4px solid #d3a625;
+}
+
+.my-message {
+  background: linear-gradient(
+    135deg,
+    #740001,
+    #9f111b
+  );
+
+  border-left: 4px solid #d3a625;
+
+  margin-left: auto;
+}
+
+.message-top {
+  display: flex;
+  justify-content: space-between;
+
+  margin-bottom: 8px;
+}
+
+.wizard-name {
+  font-weight: bold;
+  color: #f0d16a;
+}
+
+.message-time {
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+.message-text {
+  line-height: 1.5;
+}
+
+.chat-input-area {
+  display: flex;
+  gap: 10px;
+
+  margin-top: 20px;
+}
+
+.chat-input {
+  flex: 1;
+
+  padding: 14px;
+
+  border: 2px solid #d3a625;
+
+  border-radius: 12px;
+
+  background: rgba(255,255,255,0.08);
+
+  color: white;
+}
+
+.chat-input:focus {
+  outline: none;
+}
+
+.send-btn {
+  background: #d3a625;
+
+  color: #740001;
+
+  border: none;
+
+  padding: 0 25px;
+
+  border-radius: 12px;
+
+  font-weight: bold;
+
+  cursor: pointer;
+}
+
+.members-sidebar {
+  background: rgba(0,0,0,0.35);
+
+  border-left: 2px solid #d3a625;
+
+  padding: 20px;
+}
+
+.members-sidebar h3 {
+  color: #d3a625;
+
+  margin-bottom: 20px;
+}
+
+.wizard-card {
+  background: rgba(255,255,255,0.08);
+  font-size: 25px;
+  margin-bottom: 10px;
+
+  padding: 12px;
+
+  border-radius: 10px;
+}
+
+@media (max-width: 900px) {
+  .gryff-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .members-sidebar {
+    display: none;
+  }
+
+  .message-card {
+    max-width: 95%;
+  }
+}
+
+.online{
+  font-size: 35px
+}
+
+.font{
+  font-size: 25px;
+}
+.change-chat{
+    background: linear-gradient(135deg, #d3a625 0%, #806417 100%);
+  border: 2px solid #d3a625;
+  padding: 0.5rem 1.25rem;
+  font-weight: bold;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+  color: #fff;
+  font-family: var(--font-lovers-quarrel), cursive;
+  font-size: 22px;
+  width: 100%;
+  max-width: 280px;
+  text-align: center;
+  justify-self:flex-end;
+  justify-content: flex-end;
+  margin-left: 740px;
+  margin-top: 20px;
+}
+
+@media (max-width: 768px) {
+  .gryff-header {
+    flex-direction: column;   
+    text-align: center;       
+    gap: 15px;
+    padding: 20px;
+  }
+
+  /* Reset the flex layout for mobile so things stack normally */
+  .gryff-header .crest,
+  .gryff-header .change-chat {
+    flex: none;
+    justify-content: center;
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .gryff-layout{
+    height: 100vh;
+  }
+}
+
+
+/* .header-content {
+  display: flex;
+  flex-direction: column; 
+  align-items: center;
+  text-align: center;
+  max-width: 1200px;
+  margin: 0 auto;
+} */

@@ -3,18 +3,29 @@
 import React, { useState, useEffect, useRef } from 'react';
 import '../../../styles/login.css';
 import {
+  doc,
+  setDoc,
+  serverTimestamp,
+} from "firebase/firestore";
+
+import {
   GoogleAuthProvider,
   signInWithPopup,
+  createUserWithEmailAndPassword,
+  updateProfile,
 } from "firebase/auth";
 
-import { auth } from "../../../firebase/firebase";
+
+
+import { auth, db } from "../../../firebase/firebase";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faGoogle } from '@fortawesome/free-brands-svg-icons';
 import useSound from 'use-sound';
+import { useRouter } from 'next/navigation';
 
 export default function LoginPage() {
   const canvasRef = useRef(null);
-
+  const router = useRouter()
   const [ rememberMe, setRememberMe] = useState(false)
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
@@ -25,10 +36,10 @@ export default function LoginPage() {
   const [confirmPassword, setConfirmPassword] = useState('');
   const [house, setHouse] = useState('');
   const [agreeTerms, setAgreeTerms] = useState(false);
-   const [playLogin] = useSound("/sounds/alohomora.mp3");
+const [playLogin, { duration }] =
+  useSound("/sounds/alohomora.mp3");
 
 
-;
   // Starfield Canvas
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -111,22 +122,26 @@ const handleRegisterSubmit = async (e) => {
       displayName: name,
     });
 
-    await setDoc(doc(db, "wizards", user.uid), {
-      uid: user.uid,
-      name,
-      email,
-      house,
-      createdAt: new Date(),
-    });
+        await setDoc(doc(db, "wizards", user.uid), {
+          uid: user.uid,
+          name,
+          email,
+          house: house,
+          photoURL: user.photoURL || "",
+          createdAt: serverTimestamp(),
+        });
 
     setSuccess(true);
 
     setMessage("✨ Your Hogwarts letter has been sent!");
-    playLogin()
-    console.log("Wizard Registered:", user);
+        playLogin();
 
-    // redirect if needed
-    // router.push("/dashboard");
+        if(success == true){
+          
+        }
+        setTimeout(() => {
+          router.push("/");
+        }, duration || 2000);
 
   } catch (error) {
     console.log(error.code);
@@ -145,6 +160,15 @@ const handleRegisterSubmit = async (e) => {
   }
 };
 
+const houses = [
+  "gryffindor",
+  "slytherin",
+  "ravenclaw",
+  "hufflepuff",
+];
+
+const randomHouse =
+  houses[Math.floor(Math.random() * houses.length)];
 
 const handleGoogleSignup = async () => {
   try {
@@ -152,18 +176,36 @@ const handleGoogleSignup = async () => {
 
     const result = await signInWithPopup(auth, provider);
 
-    console.log("USER:", result.user);
+      await setDoc(
+        doc(db, "wizards", result.user.uid),
+        {
+          uid: result.user.uid,
+          name: result.user.displayName,
+          email: result.user.email,
+          house: randomHouse,
+          createdAt: serverTimestamp(),
+        },
+        { merge: true }
+      );
 
-    alert(`Welcome ${result.user.displayName}`);
+    setMessage("✨ Your Hogwarts letter has been sent!");
+      playLogin();
+
+      setTimeout(() => {
+        router.push("/");
+      }, duration || 2000);
+            
   } catch (error) {
     console.log(error);
   }
 };
   return (
-    <div className="container-fluid p-0">
+    <div className="container-fluid pt-3">
       <div
         className="container min-vh-100 d-flex justify-content-center align-items-center position-relative"
-        style={{ zIndex: 10 }}
+        style={{ zIndex: 10, 
+          paddingTop:"80px"
+         }}
       >
         <div className="hp-content-wrapper w-100">
           <div className="hp-login-wrapper">

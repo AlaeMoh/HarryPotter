@@ -5,10 +5,12 @@ import { getslytherin } from "../../../service/api";
 import Image from "next/image";
 import "../../../styles/slytherin.css";
 import SQwizz from "../../components/SQwizz";
+import { useRouter } from 'next/navigation';
 
 
 export default function Slytherin() {
   const [slytherin, setSlytherin] = useState([]);
+  const router = useRouter()
 
   useEffect(() => {
     const fetchData = async () => {
@@ -180,6 +182,7 @@ export default function Slytherin() {
               </div>
             ))}
                     <button className="btn btn-gryf p-3 mt-5">View All Slytherin Team</button>
+         <button className="btn btn-gryf p-3 mt-5" onClick={()=>router.push("/chatrooms/slytherinChat")}>Chat with your House Mates</button>
 
           </div>
           

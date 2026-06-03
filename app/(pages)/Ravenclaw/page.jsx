@@ -4,9 +4,11 @@ import React, { useEffect, useState } from "react";
 import { getRavenclaw } from "../../../service/api";
 import "../../../styles/ravenclaw.css";
 import Qwiz from "../../components/RQuizz"
+import { useRouter } from 'next/navigation';
 
 export default function Ravenclaw() {
   const [ravenclaw, setRavenclaw] = useState([]);
+  const router = useRouter()
 
   useEffect(() => {
     const fetchData = async () => {
@@ -181,6 +183,7 @@ export default function Ravenclaw() {
               </div>
             ))}
          <button className="btn btn-gryf p-3 mt-5">View All Ravenclaw Team</button>
+         <button className="btn btn-gryf p-3 mt-5" onClick={()=>router.push("/chatrooms/ravenclawChat")}>Chat with your House Mates</button>
 
           </div>
           

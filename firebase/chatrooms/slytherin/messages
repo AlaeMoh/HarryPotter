@@ -1,0 +1,7 @@
+{
+  "uid": "123",
+  "username": "Harry",
+  "message": "Hello everyone!",
+  "house": "gryffindor",
+  "createdAt": Timestamp
+}

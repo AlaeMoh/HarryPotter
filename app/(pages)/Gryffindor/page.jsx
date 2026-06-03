@@ -6,10 +6,12 @@ import "../../../styles/gryffindor.css";
 import logo from "../../../public/images/gryffindorlogo2.jpg";
 import Image from "next/image";
 import Qwiz from "../../components/GQwizz";
+import { useRouter } from 'next/navigation';
 
 
 export default function Gryffindor() {
   const [gryffindor, setGryffindor] = useState([]);
+  const router = useRouter()
 
   useEffect(() => {
     const fetchData = async () => {
@@ -186,6 +188,7 @@ export default function Gryffindor() {
               </div>
             ))}
                     <button className="btn btn-gryf p-3 mt-5">View All Griffyndor Team</button>
+                    <button className="btn btn-gryf p-3 mt-5" onClick={()=>router.push("/chatrooms/gryffindorChat")}>Chat with your House Mates</button>
 
           </div>
           </div>

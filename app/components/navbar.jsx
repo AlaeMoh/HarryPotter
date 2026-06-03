@@ -6,15 +6,45 @@ import Nav from 'react-bootstrap/Nav';
 import Navbar from 'react-bootstrap/Navbar';
 import NavDropdown from 'react-bootstrap/NavDropdown';
 import "../../styles/navbar.css"
+import { signOut } from "firebase/auth";
+import { onAuthStateChanged } from "firebase/auth";
+import { useEffect ,useState } from 'react';
+import { auth } from "../../firebase/firebase";
+import { useRouter } from 'next/navigation';
+
+export default function Navbarlayout()  {
+
+  const [user, setUser] = useState(null);
+  const router = useRouter()
+
+  useEffect(() => {
+  const unsubscribe = onAuthStateChanged(
+    auth,
+    (currentUser) => {
+      setUser(currentUser);
+    }
+  );
+
+  return unsubscribe;
+}, [router]);
+
+  const handleLogout = async () => {
+  try {
+    await signOut(auth);
+
+    router.push("/login");
+  } catch (error) {
+    console.error(error);
+  }
+};
 
 
-export default function navbar()  {
   return (
-    <Navbar expand="lg" className="navbar navbar-expand-lg navbar-dark fixed-top transparency-transition">
+    <Navbar expand="lg" className="navbar navbar-expand-lg navbar-dark fixed-top transparency-transition custom-navbar">
       <Container fluid>
         <Navbar.Brand href="/" className='text-white title nav-title'>Potter Head</Navbar.Brand>
         <Navbar.Toggle aria-controls="navbarScroll" />
-        <Navbar.Collapse id="navbarScroll">
+        <Navbar.Collapse id="navbarScroll" className='custom-navbar'>
           <Nav
             className="justify-content-end flex-grow-1 pe-3 mainFont"
             style={{ maxHeight: '100px' }}
@@ -22,15 +52,16 @@ export default function navbar()  {
           >
             <Nav.Link href="/">Home</Nav.Link>
             <Nav.Link href="/Spells">Spells</Nav.Link>
+             <Nav.Link href="/chatrooms/great-hall">Owlery</Nav.Link>
             <NavDropdown title="Houses" id="navbarScrollingDropdown">
-              <NavDropdown.Item href="./Gryffindor">Gryffindor</NavDropdown.Item>
-              <NavDropdown.Item href="./Hufflepuff">
+              <NavDropdown.Item href="/Gryffindor">Gryffindor</NavDropdown.Item>
+              <NavDropdown.Item href="/Hufflepuff">
                 Hufflpuff
               </NavDropdown.Item>
-               <NavDropdown.Item href="./Ravenclaw">
+               <NavDropdown.Item href="/Ravenclaw">
                 Ravenclow
               </NavDropdown.Item>
-              <NavDropdown.Item href="./Slytherin">
+              <NavDropdown.Item href="/Slytherin">
                 slytherin
               </NavDropdown.Item>
             </NavDropdown>
@@ -44,7 +75,18 @@ export default function navbar()  {
             />
             <Button variant="" className='bg-dark text-white'>Accio</Button>
           </Form>
-        <Nav.Link href="/login"  className='text-white title pe-3 ps-3 mainFont navlink'>Register</Nav.Link>
+          {user?(
+        <NavDropdown
+          title={user.displayName}
+          id="navbarScrollingDropdown"
+          className='title text-white name'
+        >             
+          <NavDropdown.Item onClick={handleLogout}>
+            Logout
+          </NavDropdown.Item>
+            </NavDropdown>  ):(    
+          <Nav.Link href="/register"  className='text-white title pe-3 ps-3 mainFont navlink'>Register</Nav.Link>
+                  )}
 
         </Navbar.Collapse>
       </Container>

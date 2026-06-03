@@ -3,26 +3,38 @@
 import React, { useState, useEffect, useRef } from 'react';
 import '../../../styles/login.css';
 import {
+  doc,
+  setDoc,
+  serverTimestamp,
+} from "firebase/firestore";
+
+import { useRouter } from "next/navigation";
+
+import {
   GoogleAuthProvider,
   signInWithPopup,
+  createUserWithEmailAndPassword,
+  updateProfile,
+  signInWithEmailAndPassword,
 } from "firebase/auth";
 
-import { auth } from "../../../firebase/firebase";
+import { auth, db } from "../../../firebase/firebase";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faGoogle } from '@fortawesome/free-brands-svg-icons';
 import useSound from 'use-sound';
 
 export default function LoginPage() {
   const canvasRef = useRef(null);
-
+  const router= useRouter()
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [ rememberMe, setRememberMe] = useState(false)
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
   const [message, setMessage] = useState("");
-   const [playLogin] = useSound("/sounds/alohomora.mp3");
-
+const [playLogin, { duration }] = useSound(
+  "/sounds/alohomora.mp3"
+);
   // Starfield Canvas
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -76,41 +88,61 @@ export default function LoginPage() {
     };
   }, []);
 
- const handleSubmit = async (e) => {
-    e.preventDefault();
+const handleSubmit = async (e) => {
+  e.preventDefault();
 
-    setLoading(true);
-    setMessage("");
+  setLoading(true);
+  setMessage("");
 
-    try {
-      const userCredential = await signInWithEmailAndPassword(
+  try {
+    const userCredential =
+      await signInWithEmailAndPassword(
         auth,
         email,
         password
       );
 
-      console.log("Logged In:", userCredential.user);
+    console.log(
+      "Logged In:",
+      userCredential.user
+    );
 
-      setMessage("Welcome back wizard ✨");
-      playLogin()
+    setSuccess(true);
+
+    setMessage("Welcome back wizard ✨");
+
+    playLogin();
+
+    setTimeout(() => {
       router.push("/");
+    }, duration || 2000);
 
-    } catch (error) {
-      console.log(error.code);
+  } catch (error) {
+    console.log(error.code);
 
-      if (error.code === "auth/user-not-found") {
-        setMessage("No Hogowarts letter found. Please sign up.");
-      } else if (error.code === "auth/wrong-password") {
-        setMessage("Incorrect Spell.");
-      } else if (error.code === "auth/invalid-credential") {
-        setMessage("Invalid email or password.");
-      } else {
-        setMessage("Something went wrong.");
-      }
+    if (
+      error.code === "auth/user-not-found"
+    ) {
+      setMessage(
+        "No Hogwarts letter found. Please sign up."
+      );
+    } else if (
+      error.code === "auth/wrong-password"
+    ) {
+      setMessage("Incorrect Spell.");
+    } else if (
+      error.code === "auth/invalid-credential"
+    ) {
+      setMessage(
+        "Invalid email or password."
+      );
+    } else {
+      setMessage("Something went wrong.");
     }
-
+  } finally {
     setLoading(false);
-  };
+  }
+};
 
 
 const handleGoogleLogin = async () => {
@@ -127,10 +159,12 @@ const handleGoogleLogin = async () => {
   }
 };
   return (
-    <div className="container-fluid p-0">
+    <div className="container-fluid pt-3">
       <div
         className="container min-vh-100 d-flex justify-content-center align-items-center position-relative"
-        style={{ zIndex: 10 }}
+        style={{ zIndex: 10,
+          paddingTop:"80px"
+         }}
       >
         <div className="hp-content-wrapper w-100">
           <div className="hp-login-wrapper">
@@ -225,13 +259,14 @@ const handleGoogleLogin = async () => {
                     <div className="hp-divider mb-4">
                       <span className="hp-divider-icon">⚡</span>
                     </div>
+                      <div className='message'> {message && <p>{message}</p>}</div>
 
                     {/* FORM */}
                     <form
                       onSubmit={handleSubmit}
                       className="hp-login-form"
                     >
-                      <div className='message'> {message && <p>{message}</p>}</div>
+                      {/* <div className='message'> {message && <p>{message}</p>}</div> */}
                       {/* EMAIL */}
                       <div className="form-group mb-3">
                         <label
@@ -353,7 +388,7 @@ const handleGoogleLogin = async () => {
                     {/* SIGNUP */}
                     <div className="hp-signup text-center mt-3">
                       Not yet sorted?{' '}
-                      <a href="register" className="hp-link">
+                      <a href="/register" className="hp-link">
                         Join Hogwarts
                       </a>
                     </div>

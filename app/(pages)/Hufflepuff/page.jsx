@@ -4,9 +4,11 @@ import React, { useEffect, useState } from "react";
 import { getHufflepuff } from "../../../service/api";
 import "../../../styles/hufflepuff.css";
 import Qwiz from "../../components/HQwizz" 
+import { useRouter } from 'next/navigation';
 
 export default function Hufflepuff() {
   const [hufflepuff, setHufflepuff] = useState([]);
+  const router = useRouter()
 
   useEffect(() => {
     const fetchData = async () => {
@@ -182,6 +184,7 @@ export default function Hufflepuff() {
               </div>
             ))}
          <button className="btn btn-gryf p-3 mt-5">View All hufflepuff Team</button>
+         <button className="btn btn-gryf p-3 mt-5" onClick={()=>router.push("/chatrooms/hufflepuffChat")}>Chat with your House Mates</button>
 
           </div>
           
